@@ -1393,3 +1393,16 @@ body.pb-board-open.pb-hide-input.pb-input-peek #chat-window > #input {
         width: 100%;
     }
 }
+
+/* ------------------------------------------------------------------
+   keep the floating chat input off the board (openlumara layout coupling)
+   With the input bar undocked (the default), core floats #input over the bottom
+   of #chat-window at z-index 40. keep_chat_input is on by default, so the board
+   leaves the input visible - and the floating bar then hides the board's status
+   bar and clips the bottom of the columns. Reserve the same bottom space the core
+   reserves for #messages (--floating-input-height is live-updated by the core).
+   Skipped when the input is hidden (keep_chat_input off) or docked (in normal flow).
+   ------------------------------------------------------------------ */
+body.pb-board-open:not(.pb-hide-input) #chat-window:has(#input:not(.docked)) .pb-board {
+    padding-bottom: calc(var(--floating-input-height, 72px) + 12px);
+}
